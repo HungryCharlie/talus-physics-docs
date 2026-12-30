@@ -102,11 +102,11 @@ Restrict where rocks spawn under **Masking**:
 - **Slope Mask** — Constrain spawn angles in degrees (`0°` = flat, `90°` = vertical cliff).
 - **Elevation Mask** — Constrain spawn height by world `Z` (`m`).
 
-### Safety Cap & Airborne Pruning
+### Safety Cap & Unsupported-Object Cleanup
 - **Max Density Count** caps combined density-mode layers so an accidental high density value never freezes your machine.
 - **Usable Area & Estimated Rocks** updates immediately below the density controls. For high-poly landscapes (`> 50,000` uncached faces), click the **Refresh** icon once to cache geometry; subsequent mask slider drags run instantaneously.
 - **Max Settle Time (s)** sets the maximum physical duration before freezing scatter (independent of Blender scene FPS).
-- **Remove Airborne** automatically strips any stray falling or off-terrain rocks when freezing.
+- **Remove Unsupported on Freeze** runs a final physical support-graph cleanup that deletes any scattered object not supported by the landscape mesh or grounded scattered objects (removing airborne, bouncing, off-edge, and unspawned instances).
 
 ### Viewport Display & Culling (Render = 100%)
 All viewport display and culling options are strictly gated behind **Is Viewport**, so Cycles and EEVEE always render **100%** of settled instances:
