@@ -105,6 +105,7 @@ Restrict where rocks spawn under **Masking**:
 ### Safety Cap & Airborne Pruning
 - **Max Density Count** caps combined density-mode layers so an accidental high density value never freezes your machine.
 - **Usable Area & Estimated Rocks** updates immediately below the density controls. For high-poly landscapes (`> 50,000` uncached faces), click the **Refresh** icon once to cache geometry; subsequent mask slider drags run instantaneously.
+- **Max Settle Time (s)** sets the maximum physical duration before freezing scatter (independent of Blender scene FPS).
 - **Remove Airborne** automatically strips any stray falling or off-terrain rocks when freezing.
 
 ### Viewport Display & Culling (Render = 100%)
@@ -147,6 +148,7 @@ Use **Sprinkle** to pour real Blender mesh objects directly onto terrain or prop
 
 Expand **Advanced** at the bottom of the Talus panel for solver tuning:
 - **Backend:** `Auto (GPU Preferred)`, `Vulkan GPU`, or `CPU Reference`.
+- **Physics Rate (Hz):** Fixed internal physics tick rate (`60 Hz` default, independent of Blender scene FPS). Together with **Substeps** (`4` default → `240 Hz` solver), simulations behave identically at `24`, `25`, `30`, `60`, or `120 fps` using sub-tick interpolation.
 - **Substeps / Iterations / Speculative Distance / Thick Shell Depth.**
 - **Sleeping Thresholds:** Linear/angular velocity, sleep time threshold, wake impulse threshold.
 - **World Origin Offset:** Automatic double-precision offset for scenes far from `(0, 0, 0)`.
