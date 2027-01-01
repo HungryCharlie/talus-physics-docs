@@ -1,13 +1,13 @@
 # Talus Rigid Body Physics — User Manual
 
-**Version:** `0.2.0`  
+**Version:** `1.0.0`  
 **Author / Publisher:** Blengineer  
 **Compatibility:** Blender `4.2 LTS` – `5.x` (Windows x64, Vulkan 1.2+ GPU with automatic CPU fallback)
 
 Talus is a GPU-accelerated rigid body physics engine built for Blender, powered by an Augmented Vertex Block Descent (AVBD) Vulkan compute solver. It is designed for two everyday artist workflows and one interactive dressing tool:
 
 1. **Rigid Body** — Standard hero simulations (props, stacks, interlocking chains, animated kinematic wrecking balls, pre-fractured destruction with breakable glue, explosions, and force fields).
-2. **Scatter** — Massive physical rock/debris scattering (100,000–1,000,000+ instances) across sculpted landscapes with attribute/slope/elevation masking, native float-curve scale distributions, viewport-only culling, and 1-click **Simulate & Freeze**.
+2. **Scatter** — Massive physical object scattering (100,000–1,000,000+ instances of rocks, debris, props, etc.) across sculpted landscapes with attribute/slope/elevation masking, native float-curve scale distributions, independent viewport & render camera culling, and 1-click **Simulate & Freeze**.
 3. **Sprinkle** — An interactive viewport physics brush to pour and push real mesh objects onto surfaces with an independent real-time clock.
 
 > **Important Note on Public Docs:** This repository contains **documentation and user instructions only**. Product downloads and updates are distributed through Superhive under **Blengineer**.
@@ -69,8 +69,8 @@ Use **Rigid Body** for individual hero objects, collections, set dressing, inter
 
 ### Destruction, Glue & Forces
 Expand **Destruction, Glue & Forces** (inside Rigid Body mode):
-1. Select your pre-fractured shards (e.g., created with Blender's Cell Fracture) and click **Fracture Setup**.
-2. Talus automatically registers the shards as dynamic convex hulls, generates breakable proximity glue bonds between nearby faces, and prepares the live world.
+1. Add your pre-fractured shards or bricks (e.g., created with Blender's Cell Fracture) as an Active **Collection** in **Rigid Body Setup**.
+2. Choose that collection in **Target Collection** (enable **Anchor to Static** if you also want touching objects bonded to nearby static floors or walls) and click **Generate Glue**.
 3. Tune breaking thresholds:
    - **Glue Max Gap** (`m`) — Maximum surface distance for bonding adjacent shards.
    - **Break Force** (`N`), **Break Torque** (`N·m`), **Break Impulse** (`N·s`).
@@ -108,12 +108,12 @@ Restrict where rocks spawn under **Masking**:
 - **Max Settle Time (s)** sets the maximum physical duration before freezing scatter (independent of Blender scene FPS).
 - **Remove Unsupported on Freeze** runs a final physical support-graph cleanup that deletes any scattered object not supported by the landscape mesh or grounded scattered objects (removing airborne, bouncing, off-edge, and unspawned instances).
 
-### Viewport Display & Culling (Render = 100%)
-All viewport display and culling options are strictly gated behind **Is Viewport**, so Cycles and EEVEE always render **100%** of settled instances:
-- **Display Mode:** `Full Mesh`, `Bounding Box` (fast pre-baked per-prototype proxy cubes), or `Points Only`.
-- **Viewport Display %:** Randomly thin viewport instances while keeping final renders complete.
-- **Distance Cull:** Smooth fade-out between `Min / Falloff Min` and `Max / Falloff Max` relative to the active scene camera.
-- **Frustum Cull:** Hides instances outside the active scene camera frustum (with padding in degrees and optional **Extend to Camera**). Click **Sync Camera FOV & Resolution** after changing camera lens or render resolution.
+### Display & Culling (Viewport & Render)
+Camera **Distance Cull** and **Frustum Cull** can be toggled independently for **Viewport** and **Render** (Cycles/EEVEE), while **Display Mode** and **Viewport Display %** always stay strictly viewport-only:
+- **Display Mode (Viewport only):** `Full Mesh`, `Bounding Box` (fast pre-baked per-prototype proxy cubes), or `Points Only`.
+- **Viewport Display % (Viewport only):** Randomly thin viewport instances without affecting final renders.
+- **Distance Cull (Viewport / Render):** Smooth fade-out between `Min / Falloff Min` and `Max / Falloff Max` relative to the active scene camera.
+- **Frustum Cull (Viewport / Render):** Hides instances outside the active scene camera frustum (with padding in degrees and optional **Extend to Camera**). Click **Sync Camera FOV & Resolution** after changing camera lens or render resolution; Talus also auto-syncs on `render_pre` right before rendering. *(Note: when enabling **Render** culling, increase Padding if off-camera objects cast shadows or appear in reflections.)*
 
 ---
 
