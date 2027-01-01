@@ -1,7 +1,7 @@
 # Talus Rigid Body Physics — User Manual
 
 **Version:** `1.0.0`  
-**Author / Publisher:** Blengineer  
+**Author / Publisher:** Talus Labs  
 **Compatibility:** Blender `4.2 LTS` – `5.x` (Windows x64, Vulkan 1.2+ GPU with automatic CPU fallback)
 
 Talus is a GPU-accelerated rigid body physics engine built for Blender, powered by an Augmented Vertex Block Descent (AVBD) Vulkan compute solver. It is designed for two everyday artist workflows and one interactive dressing tool:
@@ -10,7 +10,7 @@ Talus is a GPU-accelerated rigid body physics engine built for Blender, powered 
 2. **Scatter** — Massive physical object scattering (100,000–1,000,000+ instances of rocks, debris, props, etc.) across sculpted landscapes with attribute/slope/elevation masking, native float-curve scale distributions, independent viewport & render camera culling, and 1-click **Simulate & Freeze**.
 3. **Sprinkle** — An interactive viewport physics brush to pour and push real mesh objects onto surfaces with an independent real-time clock.
 
-> **Important Note on Public Docs:** This repository contains **documentation and user instructions only**. Product downloads and updates are distributed through Superhive under **Blengineer**.
+> **Important Note on Public Docs:** This repository contains **documentation and user instructions only**. Product downloads and updates are distributed through Superhive under **Talus Labs** (https://superhivemarket.com/creators/talus-labs).
 
 ---
 
