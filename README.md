@@ -81,7 +81,8 @@ Expand **Destruction, Glue & Forces** (inside Rigid Body mode):
 Expand **Cache & Keyframes** to bake final timing:
 - **Bake .talus Cache** — Streams frames directly from C++ into a compressed `.talus` binary cache (press `ESC` to cancel mid-bake). Supports instant timeline scrubbing and Cycles subframe motion blur.
 - **Load .talus Cache / Clear Cache** — Open or close a `.talus` cache. Clear Cache before simulating changes.
-- **Bake Tier 1 to Keyframes** — Writes dynamic object motion directly into native Blender Actions/FCurves (compatible with Blender 4.2–5.x) so you can hand off `.blend` files with no plugin needed.
+- **Bake Keyframes** — Writes dynamic object location and rotation directly into native Blender Actions/FCurves (compatible with Blender 4.2–5.x, including parented objects and smooth quaternion continuity) so you can hand off `.blend` files with no plugin needed. Live timeline playback pauses automatically while baked keyframes are active.
+- **Clear Keyframes** — Removes Talus-baked Actions from dynamic objects, restores their Frame-1 rest poses and original rotation modes, and re-enables live simulation (preserves user-authored Kinematic animations).
 
 ---
 
