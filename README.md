@@ -60,7 +60,7 @@ Use **Rigid Body** for individual hero objects, collections, set dressing, inter
   - `Convex Hull` — Fast default for rocks, debris, and convex props.
   - `Auto Box` — Tight axis-aligned box for crates, bricks, and blocks.
   - `Sphere` / `Capsule` — Smooth rolling or rounded shapes.
-  - `Concave Compound` — Automatically decomposes concave shapes (including torus/ring chain links) into convex parts with open holes so interlocking chains stay physically linked.
+  - `Concave Compound` — Automatically decomposes concave shapes (up to 32 convex parts) per disconnected mesh island. Solid convex islands stay a single clean hull, while ring/torus islands are sliced into 12 wedges with open holes. *Tip:* For multi-part assets like a wrecking ball with a hanging eyelet, join the sphere and torus with **`Ctrl+J`** without welding them so the eyelet stays wide open for chain links.
   - `Static Mesh` — Exact world-space triangle mesh collider for static terrain, walls, and bowls.
 - **Material Presets:** Choose **Rock**, **Terrain**, **Gravel**, **Concrete**, **Wood**, or **Metal**, then tune **Density (kg/m³)**, **Static Friction**, **Restitution**, and (under *Damping & Dynamic Friction*) **Dynamic Friction**, **Linear Damping**, and **Angular Damping**. Editing any slider switches the preset to **Custom**; click the **Reset** icon to restore the preset defaults.
 - **Weight Mode:** Choose **Density** (mass computed automatically from mesh volume × density) or **Mass** (fixed mass in `kg`). Click the **Refresh** icon beside the list to recompute volumes after editing mesh geometry.
