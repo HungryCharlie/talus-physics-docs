@@ -67,6 +67,8 @@ Use **Rigid Body** for individual hero objects, collections, set dressing, inter
 - **Set Dressing:** Click **Apply Transforms** to lock selected bodies at their current simulated pose as their new rest pose. Click **Apply & Freeze** to lock poses and disable Talus physics on those objects.
 - **Duplicate & Delete Sync:** Duplicating an enabled Rigid Body (`Shift+D`) automatically adds it to the list. Deleting an object in Blender automatically cleans up its entry from the list.
 
+> **Performance Tip:** Whenever you have many identical rigid body objects (chain links, bricks, crates, etc.), use **linked Object Data** (`Alt+D` when duplicating, or select all copies and press `Ctrl+L → Link Object Data`). Shared mesh data lets Talus reuse a single collision shape in GPU cache for faster setup and better simulation speed.
+
 ### Destruction, Glue & Forces
 Expand **Destruction, Glue & Forces** (inside Rigid Body mode):
 1. Add your pre-fractured shards or bricks (e.g., created with Blender's Cell Fracture) as an Active **Collection** in **Rigid Body Setup**.
